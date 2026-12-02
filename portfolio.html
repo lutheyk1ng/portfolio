@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Portfólio de desenvolvimento web e projetos digitais.">
+  <title>Luigi — Desenvolvedor Web</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap');
+
+    :root {
+      --bg: #090b10;
+      --panel: #11151d;
+      --panel-2: #151b25;
+      --text: #f1f4f8;
+      --muted: #9aa5b5;
+      --line: rgba(255,255,255,.09);
+      --accent: #b8f36b;
+      --accent-2: #7dd3fc;
+      --max: 1120px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      background:
+        radial-gradient(ellipse at 80% 0%, rgba(125,211,252,.10), transparent 34rem),
+        radial-gradient(ellipse at 5% 28%, rgba(184,243,107,.07), transparent 28rem),
+        var(--bg);
+      color: var(--text);
+      font-family: 'Manrope', sans-serif;
+      line-height: 1.6;
+    }
+    a { color: inherit; text-decoration: none; }
+    .wrap { width: min(var(--max), calc(100% - 44px)); margin: auto; }
+    .mono { font-family: 'DM Mono', monospace; }
+    .topbar {
+      position: sticky; top: 0; z-index: 10;
+      background: rgba(9,11,16,.78); backdrop-filter: blur(18px);
+      border-bottom: 1px solid var(--line);
+    }
+    .nav { min-height: 76px; display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+    .brand { display: flex; align-items: center; gap: 11px; font-weight: 800; letter-spacing: -.05em; }
+    .brand-mark {
+      width: 34px; height: 34px; display: grid; place-items: center;
+      border-radius: 11px; background: var(--accent); color: #10150a;
+      font-size: 17px; font-weight: 800;
+    }
+    .brand span:last-child { font-size: 16px; }
+    .nav-links { display: flex; align-items: center; gap: 30px; color: var(--muted); font-size: 13px; font-weight: 700; }
+    .nav-links a:hover { color: var(--accent); }
+    .nav-cta { color: var(--accent); border: 1px solid rgba(184,243,107,.35); padding: 10px 15px; border-radius: 999px; }
+    .hero { min-height: 650px; display: grid; grid-template-columns: 1.25fr .75fr; align-items: center; gap: 55px; padding: 90px 0 100px; }
+    .eyebrow { color: var(--accent); font-size: 11px; letter-spacing: .18em; text-transform: uppercase; font-weight: 700; }
+    h1 { margin-top: 22px; font-size: clamp(46px, 7vw, 82px); line-height: .99; letter-spacing: -.075em; max-width: 720px; }
+    h1 .highlight { color: var(--accent); }
+    .hero-copy { color: var(--muted); font-size: 16px; max-width: 540px; margin-top: 27px; }
+    .hero-actions { display: flex; align-items: center; gap: 13px; flex-wrap: wrap; margin-top: 34px; }
+    .btn { display: inline-flex; align-items: center; justify-content: center; gap: 10px; padding: 13px 19px; border-radius: 10px; font-size: 13px; font-weight: 800; transition: .2s ease; }
+    .btn-primary { background: var(--accent); color: #11170a; }
+    .btn-primary:hover { transform: translateY(-3px); box-shadow: 0 12px 30px rgba(184,243,107,.15); }
+    .btn-ghost { border: 1px solid var(--line); color: var(--text); }
+    .btn-ghost:hover { border-color: var(--accent); color: var(--accent); }
+    .hero-card {
+      position: relative; padding: 25px; border: 1px solid var(--line); border-radius: 22px;
+      background: linear-gradient(145deg, rgba(255,255,255,.07), rgba(255,255,255,.015));
+      box-shadow: 0 25px 80px rgba(0,0,0,.25); transform: rotate(2deg);
+    }
+    .hero-card::before { content: ""; position: absolute; inset: 13px -13px -13px 13px; border: 1px solid rgba(184,243,107,.22); border-radius: 22px; z-index: -1; }
+    .window-dots { display: flex; gap: 6px; margin-bottom: 28px; }
+    .window-dots i { width: 8px; height: 8px; border-radius: 50%; background: #657080; }
+    .window-dots i:first-child { background: #ff7b72; }
+    .window-dots i:nth-child(2) { background: #f5c451; }
+    .window-dots i:nth-child(3) { background: var(--accent); }
+    .code-line { display: flex; gap: 15px; padding: 8px 0; color: #aab5c4; font: 12px 'DM Mono', monospace; }
+    .code-line .num { color: #586577; width: 14px; text-align: right; }
+    .code-line .green { color: var(--accent); }
+    .code-line .blue { color: var(--accent-2); }
+    .code-line .pink { color: #e7a9ff; }
+    .mini-status { margin-top: 25px; padding-top: 18px; border-top: 1px solid var(--line); display: flex; align-items: center; justify-content: space-between; color: var(--muted); font-size: 11px; }
+    .online { color: var(--accent); display: flex; align-items: center; gap: 7px; }
+    .online::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 12px var(--accent); }
+    section { padding: 90px 0; }
+    .section-head { display: flex; justify-content: space-between; align-items: end; gap: 24px; margin-bottom: 34px; }
+    .section-kicker { color: var(--accent); font: 11px 'DM Mono', monospace; letter-spacing: .14em; text-transform: uppercase; }
+    h2 { font-size: clamp(30px, 4vw, 46px); line-height: 1.1; letter-spacing: -.06em; margin-top: 9px; }
+    .section-note { max-width: 340px; color: var(--muted); font-size: 13px; }
+    .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+    .about-box, .skill-box { background: var(--panel); border: 1px solid var(--line); border-radius: 18px; padding: 28px; }
+    .about-box p { color: var(--muted); font-size: 14px; }
+    .about-box p + p { margin-top: 14px; }
+    .stats { display: grid; grid-template-columns: repeat(2,1fr); gap: 12px; }
+    .stat { padding: 21px; border-radius: 14px; background: var(--panel-2); border: 1px solid var(--line); }
+    .stat strong { display: block; color: var(--accent); font-size: 25px; letter-spacing: -.06em; }
+    .stat span { color: var(--muted); font-size: 11px; }
+    .skills { display: flex; flex-wrap: wrap; gap: 9px; margin-top: 18px; }
+    .tag { border: 1px solid var(--line); color: #c6cfda; background: rgba(255,255,255,.025); padding: 8px 12px; border-radius: 8px; font: 11px 'DM Mono', monospace; }
+    .projects { display: grid; grid-template-columns: repeat(2,1fr); gap: 18px; }
+    .project {
+      overflow: hidden; border-radius: 18px; border: 1px solid var(--line); background: var(--panel);
+      transition: .25s ease;
+    }
+    .project:hover { transform: translateY(-5px); border-color: rgba(184,243,107,.42); }
+    .project-visual {
+      min-height: 235px; padding: 22px; position: relative; overflow: hidden;
+      display: flex; align-items: center; justify-content: center;
+      background: linear-gradient(135deg, #172334, #11151d);
+    }
+    .project:nth-child(2) .project-visual { background: linear-gradient(135deg, #1c2c25, #11151d); }
+    .project:nth-child(3) .project-visual { background: linear-gradient(135deg, #29223c, #11151d); }
+    .project:nth-child(4) .project-visual { background: linear-gradient(135deg, #303022, #11151d); }
+    .mock-window { width: 86%; border: 1px solid rgba(255,255,255,.18); background: rgba(8,11,16,.82); border-radius: 12px; padding: 12px; box-shadow: 0 20px 55px rgba(0,0,0,.35); transform: rotate(-2deg); }
+    .mock-top { display: flex; gap: 4px; margin-bottom: 12px; }
+    .mock-top i { width: 5px; height: 5px; border-radius: 50%; background: #778292; }
+    .mock-content { display: grid; grid-template-columns: 1fr 2fr; gap: 8px; }
+    .mock-side { height: 82px; border-radius: 5px; background: rgba(184,243,107,.13); }
+    .mock-main { display: grid; grid-template-columns: repeat(2,1fr); gap: 6px; }
+    .mock-main i { min-height: 36px; border-radius: 5px; background: rgba(125,211,252,.13); border: 1px solid rgba(125,211,252,.13); }
+    .project-label { position: absolute; top: 18px; left: 20px; color: rgba(255,255,255,.55); font: 10px 'DM Mono', monospace; letter-spacing: .12em; }
+    .project-info { padding: 23px; }
+    .project-top { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+    .project h3 { font-size: 19px; letter-spacing: -.04em; }
+    .project-number { color: var(--accent); font: 11px 'DM Mono', monospace; }
+    .project-info p { margin-top: 9px; color: var(--muted); font-size: 12px; min-height: 42px; }
+    .project-bottom { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-top: 19px; }
+    .project-tech { color: #8491a2; font: 10px 'DM Mono', monospace; }
+    .project-link { color: var(--accent); font-size: 11px; font-weight: 800; }
+    .project-link:hover { text-decoration: underline; }
+    .contact-panel {
+      display: flex; justify-content: space-between; align-items: center; gap: 30px;
+      padding: 42px; border-radius: 22px; border: 1px solid rgba(184,243,107,.25);
+      background: radial-gradient(circle at 90% 20%, rgba(184,243,107,.11), transparent 25rem), var(--panel);
+    }
+    .contact-panel p { color: var(--muted); font-size: 13px; max-width: 490px; margin-top: 12px; }
+    footer { border-top: 1px solid var(--line); padding: 25px 0; color: #768293; font-size: 11px; }
+    .footer-inner { display: flex; justify-content: space-between; gap: 15px; flex-wrap: wrap; }
+    @media (max-width: 760px) {
+      .nav { min-height: 68px; }
+      .nav-links { gap: 13px; font-size: 11px; }
+      .nav-links a:not(.nav-cta) { display: none; }
+      .hero { grid-template-columns: 1fr; min-height: auto; padding: 75px 0; gap: 48px; }
+      .hero-card { max-width: 470px; width: calc(100% - 14px); margin: auto; }
+      section { padding: 68px 0; }
+      .section-head { display: block; }
+      .section-note { margin-top: 14px; }
+      .about-grid, .projects { grid-template-columns: 1fr; }
+      .contact-panel { display: block; padding: 28px; }
+      .contact-panel .btn { margin-top: 22px; }
+    }
+    @media (max-width: 420px) {
+      .wrap { width: min(var(--max), calc(100% - 30px)); }
+      .nav-links { gap: 0; }
+      .hero-actions .btn { width: 100%; }
+      .project-visual { min-height: 195px; }
+      .stats { grid-template-columns: 1fr 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="wrap nav">
+      <a class="brand" href="#inicio" aria-label="Voltar ao início">
+        <span class="brand-mark">/</span><span>LUIGI<span style="color:var(--accent)">DEV</span>.</span>
+      </a>
+      <nav class="nav-links" aria-label="Navegação principal">
+        <a href="#sobre">Sobre</a>
+        <a href="#projetos">Projetos</a>
+        <a href="#habilidades">Habilidades</a>
+        <a class="nav-cta" href="#contato">Vamos conversar ↗</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <div class="wrap">
+      <section class="hero" id="inicio">
+        <div>
+          <div class="eyebrow mono">Portfólio • Desenvolvimento web</div>
+          <h1>Ideias que viram<br><span class="highlight">experiências</span><br>digitais.</h1>
+          <p class="hero-copy">Olá! Eu sou <strong>Luigi</strong>, desenvolvedor em formação. Gosto de transformar ideias em sites e sistemas funcionais, com atenção aos detalhes, design e experiência de quem usa.</p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#projetos">Explorar projetos <span>↘</span></a>
+            <a class="btn btn-ghost" href="#contato">Entrar em contato ↗</a>
+          </div>
+        </div>
+        <div class="hero-card" aria-label="Ilustração decorativa de código">
+          <div class="window-dots"><i></i><i></i><i></i></div>
+          <div class="code-line"><span class="num">01</span><span><span class="pink">const</span> developer = {</span></div>
+          <div class="code-line"><span class="num">02</span><span>&nbsp;&nbsp;name: <span class="green">'Luigi'</span>,</span></div>
+          <div class="code-line"><span class="num">03</span><span>&nbsp;&nbsp;focus: <span class="green">'Web development'</span>,</span></div>
+          <div class="code-line"><span class="num">04</span><span>&nbsp;&nbsp;creative: <span class="blue">true</span>,</span></div>
+          <div class="code-line"><span class="num">05</span><span>&nbsp;&nbsp;alwaysLearning: <span class="blue">true</span></span></div>
+          <div class="code-line"><span class="num">06</span><span>};</span></div>
+          <div class="mini-status"><span class="mono">STATUS: BUILDING</span><span class="online">Disponível para projetos</span></div>
+        </div>
+      </section>
+
+      <section id="sobre">
+        <div class="section-head">
+          <div><div class="section-kicker">01 / Um pouco sobre mim</div><h2>Por trás das telas.</h2></div>
+          <p class="section-note">Tecnologia, criatividade e vontade de aprender. Cada projeto é uma oportunidade de evoluir.</p>
+        </div>
+        <div class="about-grid">
+          <div class="about-box">
+            <p>Sou estudante e desenvolvedor em formação e sou formado em informatica pelo Senac, interessado em criação de sites, interfaces e sistemas web. Busco desenvolver soluções que sejam bonitas, organizadas e fáceis de utilizar.</p>
+            <p>Gosto de aprender na prática, experimentar ideias e transformar necessidades reais em projetos digitais.</p>
+          </div>
+          <div class="stats">
+            <div class="stat"><strong>WEB</strong><span>Sites e aplicações</span></div>
+            <div class="stat"><strong>UI</strong><span>Interfaces intuitivas</span></div>
+            <div class="stat"><strong>IDEIAS</strong><span>Do conceito à tela</span></div>
+            <div class="stat"><strong>∞</strong><span>Aprendizado contínuo</span></div>
+          </div>
+        </div>
+      </section>
+
+      <section id="projetos">
+        <div class="section-head">
+          <div><div class="section-kicker">02 / Trabalhos selecionados</div><h2>Projetos em destaque.</h2></div>
+          <p class="section-note">Uma seleção de projetos pessoais, estudos e soluções que venho desenvolvendo.</p>
+        </div>
+        <div class="projects">
+          <article class="project">
+            <div class="project-visual">
+              <span class="project-label">01 — SISTEMA WEB</span>
+              <div class="mock-window"><div class="mock-top"><i></i><i></i><i></i></div><div class="mock-content"><div class="mock-side"></div><div class="mock-main"><i></i><i></i><i></i><i></i></div></div></div>
+            </div>
+            <div class="project-info">
+              <div class="project-top"><h3>MOBILINE</h3><span class="project-number">01 / 04</span></div>
+              <p>Sistema de gestão para movelarias, com organização de clientes, projetos, agenda, estoque e financeiro.</p>
+              <div class="project-bottom"><span class="project-tech">HTML · CSS · JS · PHP · MySQL</span><a class="project-link" href="https://mobiline.vercel.app/" target="_blank" rel="noopener">Ver projeto ↗</a></div>
+            </div>
+          </article>
+          <article class="project">
+            <div class="project-visual">
+              <span class="project-label">02 — WEB DESIGN</span>
+              <div class="mock-window"><div class="mock-top"><i></i><i></i><i></i></div><div style="height:15px;width:45%;background:rgba(184,243,107,.65);border-radius:4px;margin:7px 0 12px"></div><div style="height:65px;background:linear-gradient(100deg,rgba(184,243,107,.2),rgba(255,255,255,.06));border-radius:5px"></div><div style="display:flex;gap:6px;margin-top:8px"><i style="height:18px;flex:1;background:rgba(255,255,255,.09);border-radius:4px"></i><i style="height:18px;flex:1;background:rgba(255,255,255,.09);border-radius:4px"></i></div></div>
+            </div>
+            <div class="project-info">
+              <div class="project-top"><h3>Hotel Sete Lagos</h3><span class="project-number">02 / 04</span></div>
+              <p>Um simples projeto de estudo de desenvolvimento web inspirado em um site de hotel, com foco em apresentação visual e responsividade.</p>
+              <div class="project-bottom"><span class="project-tech">HTML · CSS · Bootstrap</span><a class="project-link" href="https://sitehotelsetelagos.vercel.app/" target="_blank" rel="noopener">Ver projeto ↗</a></div>
+            </div>
+          </article>
+
+          <article class="project">
+
+            <div class="project-visual">
+              <span class="project-label">03 — BRECHO / CRUD</span>
+               <div class="mock-window"><div class="mock-top"><i></i><i></i><i></i></div><div class="mock-content"><div class="mock-side"></div><div class="mock-main"><i></i><i></i><i></i><i></i></div></div></div>
+            </div>
+            <div class="project-info">
+              <div class="project-top"><h3>Brechó</h3><span class="project-number">03 / 04</span></div>
+              <p>Um site simples, porém apresenta a funcionalidade de criar, remover, atualizar e deletar.</p>
+              <div class="project-bottom"><span class="project-tech">HTML · CSS · MySQL</span><a class="project-link" href="https://brecho-pi.vercel.app/" target="_blank" rel="noopener">Ver projeto ↗</a></div>
+            </div>
+          </article>
+
+          <article class="project">
+            <div class="project-visual">
+              <span class="project-label">04 — SISTEMA WEB</span>
+              <div class="mock-window"><div class="mock-top"><i></i><i></i><i></i></div><div class="mock-content"><div class="mock-side"></div><div class="mock-main"><i></i><i></i><i></i><i></i></div></div></div>
+              </div>
+            <div class="project-info">
+              <div class="project-top"><h3>Pilar Capital</h3><span class="project-number">04 / 04</span></div>
+              <p>Desenvolvimento de um site para um TCC escolar de uma empresa especializada em estruturação financeira e soluções de crédito para o mercado imobiliário. O projeto apresenta os serviços, diferenciais, trajetória e informações da empresa, com foco em transmitir profissionalismo, credibilidade e facilitar o contato com clientes.</p>
+              <div class="project-bottom"><span class="project-tech">HTML · CSS · JS · Bootstrap</span><a class="project-link" href="" target="_blank" rel="noopener">Ver projeto ↗</a></div>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section id="habilidades">
+        <div class="section-head">
+          <div><div class="section-kicker">03 / Ferramentas</div><h2>O que uso para criar.</h2></div>
+          <p class="section-note">Tecnologias e ferramentas que fazem parte da minha jornada de desenvolvimento.</p>
+        </div>
+        <div class="skill-box">
+          <div class="skills">
+            <span class="tag">HTML5</span><span class="tag">CSS3</span><span class="tag">JavaScript</span>
+            <span class="tag">Bootstrap</span><span class="tag">PHP</span><span class="tag">MySQL</span>
+            <span class="tag">Git</span><span class="tag">Figma</span><span class="tag">Photoshop</span>
+            <span class="tag">UI Design</span><span class="tag">Responsive Design</span>
+          </div>
+        </div>
+      </section>
+
+      <section id="contato">
+        <div class="contact-panel">
+          <div>
+            <div class="section-kicker">04 / Contato</div>
+            <h2>Tem uma ideia?<br>Vamos tirar do papel.</h2>
+            <p>Estou aberto a conversar sobre projetos, oportunidades e novas ideias. Entre em contato!</p>
+          </div>
+        <a class="btn btn-primary"
+        href="https://wa.me/5512991004109?text=Ol%C3%A1!%20Vim%20pelo%20seu%20portf%C3%B3lio%20e%20gostaria%20de%20conversar."
+        target="_blank"
+       rel="noopener noreferrer">
+        Fale comigo pelo WhatsApp ↗
+      </a>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer>
+    <div class="wrap footer-inner">
+      <span>© 2026 Luigi. Feito com intenção e criatividade.</span>
+      <span class="mono">DESIGN · CODE · CREATE</span>
+    </div>
+  </footer>
+</body>
+</html>
